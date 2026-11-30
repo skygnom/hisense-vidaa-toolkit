@@ -4,6 +4,8 @@ Community tools for a Hisense 65U7KQ / 65U61KEVS running VIDAA Q0924. The reposi
 
 **Use only on your own TV. This is not an official Hisense project. Do not use it to bypass DRM, subscriptions, or paid content.**
 
+Russian version: [README.ru.md](README.ru.md).
+
 ## Included
 
 - Free My TV V5.3.2: Russian UI, 19 wallpapers, optional 10-minute slideshow, glass tabs, normal/full-tile icon modes, custom app ordering, and up to 8 recent launches made from the launcher.
