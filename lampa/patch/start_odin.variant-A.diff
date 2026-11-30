@@ -1,0 +1,11 @@
+--- tv-ref/start_odin.sh	2026-11-28 13:44:07.142206701 +0000
++++ patch/start_odin.variant-A.sh	2026-11-28 13:50:31.855808838 +0000
+@@ -186,7 +186,7 @@
+ OPTIONS="$OPTIONS --locales-dir-path=/opt/webengine/resources/locales"
+ OPTIONS="$OPTIONS --enable-gpu-rasterization"
+ OPTIONS="$OPTIONS --disable-gpu-sandbox"
+-OPTIONS="$OPTIONS --source-buffer-memory-limit-mb=80,5"
++OPTIONS="$OPTIONS --source-buffer-memory-limit-mb=160,10"
+ OPTIONS="$OPTIONS --override-low-memory-device-threshold-mb=1600"
+ OPTIONS="$OPTIONS --in-process-gpu"
+ OPTIONS="$OPTIONS --use-zoom-for-viewport-resolution"

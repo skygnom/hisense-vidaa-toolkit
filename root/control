@@ -1,0 +1,14 @@
+Package: re.installer
+Version: 1.0.2
+Architecture: mtk9618
+AppId: re.installer
+AppName: re.installer
+Section: ns
+Priority: optional
+Maintainer: re
+Description: root dropbear installer
+Format: 1
+Persistent: false
+PackageType: Entry
+Userid: 0:0
+Installed-Size: 1500

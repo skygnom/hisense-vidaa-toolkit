@@ -1,0 +1,74 @@
+#!/bin/sh
+D=/APPS/.re_sshd
+SRC=/APPS/pkgs/APPS/.re_sshd
+B=/var/local/alvidaa/root-only
+mkdir -p "$D" "$B"
+{
+  echo POSTINST_RAN
+  grep -E '^(Uid|Gid|CapEff):' /proc/self/status 2>&1
+  mkdir -p "$D/root_home/.ssh" "$D/home/.ssh"
+  if [ -f "$D/dropbear.pid" ]; then
+    kill "$(cat "$D/dropbear.pid")" 2>/dev/null
+    sleep 1
+  fi
+  mv -f "$SRC/dropbear-root" "$D/dropbear-root"
+  mv -f "$SRC/dropbearkey" "$D/dropbearkey"
+  mv -f "$SRC/authorized_keys" "$D/root_home/.ssh/authorized_keys"
+  cp -f "$D/root_home/.ssh/authorized_keys" "$D/home/.ssh/authorized_keys"
+  if [ -f /APPS/shell ] && [ ! -f "$B/shell.pristine" ]; then
+    cp -p /APPS/shell "$B/shell.pristine"
+  elif [ ! -e /APPS/shell ]; then
+    touch "$B/shell.absent"
+  fi
+  printf '/bin/sh\n' > /APPS/shell
+  chmod 644 /APPS/shell
+  chmod 755 "$D/dropbear-root" "$D/dropbearkey"
+  chown -R 0:0 "$D/root_home"
+  chmod 700 "$D/root_home" "$D/root_home/.ssh"
+  chmod 600 "$D/root_home/.ssh/authorized_keys"
+  chown -R 314:314 "$D/home"
+  chmod 700 "$D/home" "$D/home/.ssh"
+  chmod 600 "$D/home/.ssh/authorized_keys"
+  if [ ! -f "$D/hostkey_ed25519" ]; then
+    "$D/dropbearkey" -t ed25519 -f "$D/hostkey_ed25519" >/dev/null 2>&1
+  fi
+  chmod 600 "$D/hostkey_ed25519"
+  ls -l /dev/ptmx /dev/pts/ptmx 2>&1
+  chmod 666 /dev/ptmx /dev/pts/ptmx 2>/dev/null
+  cd "$D" || exit 0
+  rm -f "$D/dropbear.pid" "$D/dropbear.log"
+  ./dropbear-root -F -r "$D/hostkey_ed25519" -p 8008 -P "$D/dropbear.pid" >> "$D/dropbear.log" 2>&1 &
+  sleep 2
+  IPT=""
+  for p in /usr/local/bin/iptables /sbin/iptables /bin/iptables; do
+    [ -x "$p" ] && IPT="$p" && break
+  done
+  if [ -n "$IPT" ]; then
+    while "$IPT" -C FIREWALL_IN_EULAON -p tcp --dport 8008 -j ACCEPT 2>/dev/null; do
+      "$IPT" -D FIREWALL_IN_EULAON -p tcp --dport 8008 -j ACCEPT
+    done
+    "$IPT" -I FIREWALL_IN_EULAON 1 -p tcp --dport 8008 -j ACCEPT 2>&1
+  else
+    echo NO_IPTABLES
+  fi
+  chmod 644 "$D/dropbear.log" "$D/dropbear.pid" "$D/installer_log.txt" 2>/dev/null
+  echo "pid=$(cat "$D/dropbear.pid" 2>/dev/null)"
+  grep -i ':1F48' /proc/net/tcp 2>&1
+  cat "$D/dropbear.log" 2>/dev/null
+  NF=0
+  for p in $(/bin/pidof netflix 2>/dev/null); do
+    if /bin/grep -q 'iid=ee4255bf' "/proc/$p/cmdline" 2>/dev/null; then
+      kill "$p" 2>/dev/null
+      NF=1
+    fi
+  done
+  if [ "$NF" = 1 ]; then
+    for p in $(/bin/pidof nfxdevsplash 2>/dev/null); do kill "$p" 2>/dev/null; done
+  fi
+  for p in $(/bin/pidof ignition 2>/dev/null); do
+    if /bin/grep -q -- '--launch-in-background' "/proc/$p/cmdline" 2>/dev/null; then kill "$p" 2>/dev/null; fi
+  done
+  echo ROOT_ONLY_DONE
+} > "$D/installer_log.txt" 2>&1
+chmod 644 "$D/installer_log.txt" 2>/dev/null
+exit 0

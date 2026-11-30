@@ -1,0 +1,22 @@
+--- tv-ref/start_odin.sh	2026-11-28 13:44:07.142206701 +0000
++++ patch/start_odin.variant-B.sh	2026-11-28 13:50:31.859808938 +0000
+@@ -172,7 +172,7 @@
+
+ OPTIONS="$OPTIONS --config-file=$WEBENGINE_RES_DIR/browser_p1.config"
+ OPTIONS="$OPTIONS --hw-gles"
+-OPTIONS="$OPTIONS --enable-features=MemoryCoordinator,TurnOffStreamingMediaCachingAlways,MemoryPressureBasedSourceBufferGC"
++OPTIONS="$OPTIONS --enable-features=MemoryCoordinator,TurnOffStreamingMediaCachingAlways"
+ OPTIONS="$OPTIONS --memory-pressure-thresholds-mb=200,450"
+ OPTIONS="$OPTIONS --dfb:cursor"
+ OPTIONS="$OPTIONS --no-sandbox"
+@@ -192,9 +192,8 @@
+ OPTIONS="$OPTIONS --use-zoom-for-viewport-resolution"
+ OPTIONS="$OPTIONS --native-window-size-width-height=1920,1080"
+ OPTIONS="$OPTIONS --ppapi-in-process"
+-OPTIONS="$OPTIONS --disable-features=BlockInsecurePrivateNetworkRequests,MediaCapabilitiesQueryGpuFactories"
++OPTIONS="$OPTIONS --disable-features=BlockInsecurePrivateNetworkRequests,MediaCapabilitiesQueryGpuFactories,MemoryPressureBasedSourceBufferGC"
+ OPTIONS="$OPTIONS --enable-precise-memory-info"
+-OPTIONS="$OPTIONS --enable-show-prompt-page-if-memory-high"
+ OPTIONS="$OPTIONS --enable-preload-disney-logo"
+ OPTIONS="$OPTIONS --enable-log-report"
+ OPTIONS="$OPTIONS --v8-for-nps=player-ovp.vidaahub.com&&app-vidaahisense.pluto.tv"

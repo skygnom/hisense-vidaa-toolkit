@@ -1,0 +1,6 @@
+{
+    "manifest_version": 2,
+    "name": "Cobalt",
+    "description": "Cobalt 25.lts.40 + TizenTube inject (TubeFree-Evergreen)",
+    "version": "5.40.2"
+}

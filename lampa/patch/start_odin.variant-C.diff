@@ -1,0 +1,11 @@
+--- tv-ref/start_odin.sh	2026-11-28 13:44:07.142206701 +0000
++++ patch/start_odin.variant-C.sh	2026-11-28 13:50:31.862809012 +0000
+@@ -173,7 +173,7 @@
+ OPTIONS="$OPTIONS --config-file=$WEBENGINE_RES_DIR/browser_p1.config"
+ OPTIONS="$OPTIONS --hw-gles"
+ OPTIONS="$OPTIONS --enable-features=MemoryCoordinator,TurnOffStreamingMediaCachingAlways,MemoryPressureBasedSourceBufferGC"
+-OPTIONS="$OPTIONS --memory-pressure-thresholds-mb=200,450"
++OPTIONS="$OPTIONS --memory-pressure-thresholds-mb=400,900"
+ OPTIONS="$OPTIONS --dfb:cursor"
+ OPTIONS="$OPTIONS --no-sandbox"
+ OPTIONS="$OPTIONS --force-gpu-mem-available-mb=128"

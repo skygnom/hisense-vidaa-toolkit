@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "created": "2026-11-29",
+  "target": "/var/local/hisenseUI/wallpapers/",
+  "urlPrefix": "file:///var/local/hisenseUI/wallpapers/",
+  "note": "Original bytes, no recompression or resize. Verify sha256 after uploading to the TV.",
+  "files": [
+    { "name": "02-night-city.jpg", "id": "night-city", "label": "Night City", "labelRu": "Ночной город", "bytes": 10075497, "width": 5552, "height": 3635, "sha256": "9a70059f09b8de115066cbe5c9719b367109b1d130523803a2221cffb8d23e1c" },
+    { "name": "07-lake-sunset.jpg", "id": "lake-sunset", "label": "Lake Sunset", "labelRu": "Закат на озере", "bytes": 916655, "width": 3000, "height": 1652, "sha256": "489dd30e7a0d87208860140cb898691b7e9068f03db4a03ab86faf3d48448010" },
+    { "name": "10-harbor-boats.jpg", "id": "harbor-boats", "label": "Harbor Boats", "labelRu": "Лодки в гавани", "bytes": 1217154, "width": 3007, "height": 1999, "sha256": "8d3df70081ba8df0de53fedba467924fcfc975c4c34353e64f61a22b564184ea" },
+    { "name": "16-mountain-lake.jpg", "id": "mountain-lake", "label": "Mountain Lake", "labelRu": "Горное озеро", "bytes": 6356819, "width": 6844, "height": 4033, "sha256": "c33e28f304d076390ad52f9764676cc5f9708dc66b2a956171efa2d6c7df4f65" },
+    { "name": "25-sunset-sail.jpg", "id": "sunset-sail", "label": "Sunset Sail", "labelRu": "Парус на закате", "bytes": 1871198, "width": 5184, "height": 3456, "sha256": "4b43fa5362cd6f6485ca574626713d6eca60cc36d5cc6011cd61df3040d9e375" },
+    { "name": "27-van-gogh-field.jpg", "id": "van-gogh-field", "label": "Van Gogh Field", "labelRu": "Поле в стиле Ван Гога", "bytes": 6245296, "width": 5003, "height": 3920, "sha256": "be4b58f4d6935ba9550c05faf849cbe78177a1949d80f03683462203b4a63b5c" },
+    { "name": "44-moonlit-river.jpg", "id": "moonlit-river", "label": "Moonlit River", "labelRu": "Лунная река", "bytes": 2368612, "width": 6808, "height": 4535, "sha256": "9cbeef61c10491ef6ec8c3e239d9b5dc7f15d6ae885eb59128f84943a4f8bbcb" },
+    { "name": "95-bogatyri.jpg", "id": "bogatyri", "label": "Bogatyri", "labelRu": "Богатыри", "bytes": 721505, "width": 2114, "height": 1400, "sha256": "2093f3126e008ec152b0a85abcc9b5efe0f4a157e36e4ec93b8d81056fbfd322" }
+  ]
+}
